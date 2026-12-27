@@ -12,7 +12,7 @@ VPN Meridian is an automated pipeline that:
 2. **Tracks** server state incrementally — new, active, missing, inactive, pruned
 3. **Enriches** with MaxMind GeoLite2 GeoIP data (country, city, ASN)
 4. **Generates** OpenVPN configs, mihomo proxy YAML, and a client-side web dashboard
-5. **Publishes** everything to GitHub Pages on a 6-hour schedule
+5. **Publishes** everything to GitHub Pages on a daily schedule
 
 The web dashboard (`index.html`) is a self-contained SPA — no build step, no framework, no server. It fetches `data.json` at runtime and supports filtering, searching, and sorting across 20+ fields.
 
@@ -51,8 +51,8 @@ Each server gets a stable identity from hostname (preferred), IP+country, or con
 new -> active -> missing (config kept) -> inactive (config kept) -> pruned (config dropped)
 ```
 
-- `ACTIVE_MISS_LIMIT` (default 12): ~3 days of missed scrapes before a server goes inactive
-- `PRUNE_MISS_LIMIT` (default 48): ~12 days before stale state is removed entirely
+- `ACTIVE_MISS_LIMIT` (default 12): ~12 days of missed scrapes (daily schedule) before a server goes inactive
+- `PRUNE_MISS_LIMIT` (default 48): ~48 days before stale state is removed entirely (daily schedule)
 - Content changes detected via `contentHash`; config identity via `configHash`
 
 ### MaxMind Enrichment
@@ -86,7 +86,7 @@ GitHub Actions (`.github/workflows/main.yml`):
 - **validate** — Go build + vet on every push and PR
 - **collect** — Live scrape + MaxMind enrichment + publish to `gh-pages`
 - **test** — Builds OpenVPN tester, validates servers with mihomo
-- **Schedule** — Every 6 hours (200 requests). Manual dispatch: 100 requests.
+- **Schedule** — Daily at 00:00 UTC (200 requests). Manual dispatch: 100 requests.
 
 Generated output is force-pushed to the `gh-pages` branch. Configure GitHub Pages to serve from that branch.
 
