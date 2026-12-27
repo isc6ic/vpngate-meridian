@@ -51,8 +51,8 @@ Each server gets a stable identity from hostname (preferred), IP+country, or con
 new -> active -> missing (config kept) -> inactive (config kept) -> pruned (config dropped)
 ```
 
-- `ACTIVE_MISS_LIMIT` (default 12): ~12 days of missed scrapes (daily schedule) before a server goes inactive
-- `PRUNE_MISS_LIMIT` (default 48): ~48 days before stale state is removed entirely (daily schedule)
+- `ACTIVE_MISS_LIMIT` (default 3): ~3 days of missed scrapes (daily schedule) before a server goes inactive
+- `PRUNE_MISS_LIMIT` (default 7): ~7 days before stale state is removed entirely (daily schedule)
 - Content changes detected via `contentHash`; config identity via `configHash`
 
 ### MaxMind Enrichment
@@ -98,8 +98,8 @@ Generated output is force-pushed to the `gh-pages` branch. Configure GitHub Page
 | `WORKER_COUNT` | 8 | Max worker goroutines |
 | `OUTPUT_DIR` | `public` | Output directory |
 | `STATE_PATH` | `public/state/servers.json` | Incremental state file |
-| `ACTIVE_MISS_LIMIT` | 12 | Misses before server goes inactive |
-| `PRUNE_MISS_LIMIT` | 48 | Misses before pruning from state |
+| `ACTIVE_MISS_LIMIT` | 3 | Misses before server goes inactive |
+| `PRUNE_MISS_LIMIT` | 7 | Misses before pruning from state |
 | `REQUEST_TIMEOUT_MS` | 30000 | Per-request timeout |
 | `NO_PROGRESS` | (unset) | Set to `1` to hide progress bar |
 

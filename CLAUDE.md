@@ -79,7 +79,7 @@ Each scrape produces a diff of the state transition: `added`, `updated`, `recove
 | `WORKER_COUNT` | 8 | Max worker goroutines |
 | `OUTPUT_DIR` | public | Output directory |
 | `STATE_PATH` | public/state/servers.json | Incremental state file |
-| `ACTIVE_MISS_LIMIT` | 12 | Misses before server goes inactive |
-| `PRUNE_MISS_LIMIT` | 48 | Misses before pruning from state |
+| `ACTIVE_MISS_LIMIT` | 3 | Misses before server goes inactive |
+| `PRUNE_MISS_LIMIT` | 7 | Misses before pruning from state |
 | `REQUEST_TIMEOUT_MS` | 30000 | Per-request timeout |
 | `NO_PROGRESS` | (unset) | Set to "1" to hide progress |
