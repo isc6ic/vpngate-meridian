@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/6Kmfi6HP/vpn-meridian/internal/hostfilter"
 	"github.com/oschwald/maxminddb-golang"
 )
 
@@ -395,6 +396,11 @@ func BuildMihomoConfig(inputPath, outputPath string) error {
 	sb.WriteString("proxies:\n")
 
 	for _, s := range merged {
+		// Legacy state entries may predate the hostname filter;
+		// never convert a filtered-out hostname into a proxy node.
+		if !hostfilter.Keep(s.Hostname) {
+			continue
+		}
 		if s.OpenVPNConfigDataBase64 == "" {
 			continue
 		}

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/6Kmfi6HP/vpn-meridian/internal/csvparser"
+	"github.com/6Kmfi6HP/vpn-meridian/internal/hostfilter"
 )
 
 // ServerState tracks a server's lifecycle in the incremental state.
@@ -350,6 +351,13 @@ func (m *StateManager) Merge(
 	prunedIDs := make([]string, 0)
 	for _, id := range ids {
 		prev := state.Servers[id]
+
+		// Hostnames failing the filter are dropped outright, even if
+		// they entered state before the filter existed.
+		if !hostfilter.Keep(prev.Hostname) {
+			prunedIDs = append(prunedIDs, id)
+			continue
+		}
 
 		if _, ok := currentByID[id]; ok {
 			continue // will be handled in current server processing

@@ -3,6 +3,8 @@ package csvparser
 import (
 	"regexp"
 	"strings"
+
+	"github.com/6Kmfi6HP/vpn-meridian/internal/hostfilter"
 )
 
 // Server represents a VPN server entry parsed from the API CSV response.
@@ -84,6 +86,13 @@ func Parse(data string) (*ParseResult, error) {
 			case "OpenVPN_ConfigData_Base64":
 				server.OpenVPNConfigDataBase64 = val
 			}
+		}
+
+		// Keep only hostnames longer than 5 characters that do not
+		// contain "public"; everything downstream (state, conversion,
+		// testing) works on this filtered set.
+		if !hostfilter.Keep(server.Hostname) {
+			continue
 		}
 
 		// Build countries map
